@@ -174,12 +174,38 @@ body::after {
 }
 
 .coin-icon {
+    position: relative;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #fff7ad, #facc15 45%, #ca8a04);
     color: transparent;
     box-shadow:
         inset -4px -5px 0 rgba(146, 64, 14, 0.32),
         0 2px 0 #78350f;
+}
+
+.coin-icon::after {
+    content: "";
+    position: absolute;
+
+    width: 7px;
+    height: 26px;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    border-radius: 999px;
+
+    background: linear-gradient(
+        90deg,
+        rgba(120, 53, 15, 0.75),
+        rgba(255, 247, 173, 0.45),
+        rgba(120, 53, 15, 0.75)
+    );
+
+    box-shadow:
+        inset 1px 0 2px rgba(255, 255, 255, 0.35),
+        inset -1px 0 2px rgba(0, 0, 0, 0.35);
 }
 
 @media (max-width: 850px) {
