@@ -1,0 +1,48 @@
+i{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Board Game Scoreboard</title>
+    <link rel="stylesheet" href="{% static 'game/scoreboard.css' %}">
+</head>
+
+<body
+    {% if settings.background_photo %}
+        style="--bg-url: url('{{ settings.background_photo.url }}');"
+    {% endif %}
+>
+    <main class="scoreboard">
+        <div class="turn-counter">
+            Turn {{ settings.current_turn }} / {{ settings.total_turns }}
+        </div>
+
+        <section class="teams">
+            {% for entry in ranked_teams %}
+                <article class="team-row" style="--team-color: {{ entry.team.team_color }};">
+                    <div class="place-badge">
+                        {{ entry.place }}{% if entry.place == 1 %}st{% elif entry.place == 2 %}nd{% elif entry.place == 3 %}rd{% else %}th{% endif %}
+                    </div>
+
+                    <div class="team-name">
+                        {{ entry.team.name }}
+                    </div>
+
+		    <div class="team-stats">
+                        <div class="stat">
+                            <span class="icon star-icon">★</span>
+                            <span>{{ entry.team.current_stars }}</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="icon coin-icon">●</span>
+                            <span>{{ entry.team.current_coins }}</span>
+                        </div>
+		    </div>
+                </article>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>
