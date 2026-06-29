@@ -1,0 +1,245 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: white;
+    overflow-x: hidden;
+    background: #111827;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -24px;
+    z-index: -2;
+    background-image: var(--bg-url, linear-gradient(135deg, #1d4ed8, #7e22ce));
+    background-size: cover;
+    background-position: center;
+    filter: blur(14px);
+    transform: scale(1.05);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at top, rgba(255,255,255,0.16), transparent 30%),
+        rgba(0, 0, 0, 0.42);
+}
+
+.scoreboard {
+    width: min(1100px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 48px 0;
+    position: relative;
+}
+
+.turn-counter {
+    position: fixed;
+    top: 24px;
+    right: 28px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    background: rgba(17, 24, 39, 0.82);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+        0 8px 0 rgba(0, 0, 0, 0.32),
+        0 18px 32px rgba(0, 0, 0, 0.38);
+    font-size: clamp(18px, 2vw, 28px);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+}
+
+.teams {
+    display: grid;
+    gap: 24px;
+    margin-top: 72px;
+}
+
+.team-row {
+    --row-shadow: color-mix(in srgb, var(--team-color), black 35%);
+
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+
+    min-height: 118px;
+    padding: 18px 28px;
+    border-radius: 28px;
+
+    background:
+        linear-gradient(180deg, rgba(255,255,255,0.32), rgba(255,255,255,0.04)),
+        var(--team-color);
+
+    border: 3px solid rgba(255, 255, 255, 0.5);
+
+    box-shadow:
+        inset 0 4px 6px rgba(255, 255, 255, 0.28),
+        inset 0 -10px 18px rgba(0, 0, 0, 0.18),
+        0 10px 0 var(--row-shadow),
+        0 24px 36px rgba(0, 0, 0, 0.42);
+
+    transform: perspective(900px) rotateX(2deg);
+}
+
+.place-badge {
+    display: grid;
+    place-items: center;
+
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+
+    background: rgba(17, 24, 39, 0.88);
+    border: 3px solid rgba(255, 255, 255, 0.58);
+
+    font-size: 26px;
+    font-weight: 1000;
+
+    box-shadow:
+        inset 0 4px 6px rgba(255, 255, 255, 0.15),
+        0 8px 0 rgba(0, 0, 0, 0.35);
+}
+
+.team-name {
+    min-width: 0;
+    max-width: 100%;
+
+    font-size: clamp(30px, 4vw, 56px);
+    font-weight: 1000;
+    letter-spacing: 0.02em;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    text-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.35),
+        0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.team-stats {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 64px;
+    min-width: 90px;
+    padding: 8px 14px;
+    border-radius: 999px;
+
+    background: rgba(17, 24, 39, 0.82);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+
+    font-size: 34px;
+    font-weight: 1000;
+
+    box-shadow:
+        inset 0 3px 4px rgba(255, 255, 255, 0.14),
+        0 8px 0 rgba(0, 0, 0, 0.32);
+}
+
+.icon {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    line-height: 1;
+}
+
+.star-icon {
+    color: #facc15;
+    text-shadow:
+        0 2px 0 #92400e,
+        0 0 12px rgba(250, 204, 21, 0.8);
+}
+
+.coin-icon {
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff7ad, #facc15 45%, #ca8a04);
+    color: transparent;
+    box-shadow:
+        inset -4px -5px 0 rgba(146, 64, 14, 0.32),
+        0 2px 0 #78350f;
+}
+
+@media (max-width: 850px) {
+    .team-row {
+        grid-template-columns: 72px minmax(0, 1fr);
+        grid-template-areas:
+            "place name"
+            "place stats";
+
+        gap: 12px 16px;
+        min-height: auto;
+        padding: 16px 18px;
+        transform: none;
+    }
+
+    .place-badge {
+        grid-area: place;
+        width: 64px;
+        height: 64px;
+        font-size: 22px;
+        align-self: center;
+    }
+
+    .team-name {
+        grid-area: name;
+
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+
+        font-size: clamp(24px, 8vw, 40px);
+        line-height: 1.05;
+    }
+
+    .team-stats {
+        grid-area: stats;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .stat {
+        min-width: 82px;
+        min-height: 52px;
+        padding: 7px 12px;
+        font-size: 28px;
+    }
+
+    .icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .turn-counter {
+        position: static;
+        margin-left: auto;
+        width: fit-content;
+    }
+
+    .teams {
+        margin-top: 32px;
+    }
+}
